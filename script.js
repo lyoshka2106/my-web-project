@@ -1,21 +1,50 @@
 console.log("JS connected!");
 
-const myProjects = [
-  { id: 1, title: "Діагностика та ремонт авто", tech: "OBD2 / Електрика" },
-  { id: 2, title: "Сервіс смартфонів, планшетів і ноутбуків", tech: "Апаратний ремонт" },
-  { id: 3, title: "Робота на тракторі, оранка та посівна", tech: "Агротехніка" }
+const projects = [
+  { id: 1, title: "Капітальний ремонт трактора та навісного", tech: "Агротехніка / Гідравліка" },
+  { id: 2, title: "Діагностика та ремонт авто", tech: "OBD2 / Електрика" },
+  { id: 3, title: "Сервіс смартфонів, планшетів і ноутбуків", tech: "Пайка / Дисплеї" },
+  { id: 4, title: "Оранка та підготовка до посівної", tech: "Землеробство / Плуг" }
 ];
 
-console.log(myProjects[0]);
-console.log(myProjects[0].title);
+function createProjectCard(project) {
+  return `
+    <article class="project-card">
+      <h3>${project.title}</h3>
+      <p>${project.tech}</p>
+    </article>
+  `;
+}
 
-const list = document.querySelector('#projects-list');
+const container = document.querySelector('#projects-container');
 
-if (list) {
-  myProjects.forEach(project => {
-    const li = document.createElement('li');
-    li.textContent = project.title + " (" + project.tech + ")";
-    list.appendChild(li);
+function renderProjects(list) {
+  if (!container) return;
+
+  if (list.length === 0) {
+    container.innerHTML = '<p class="empty">Нічого не знайдено</p>';
+    return;
+  }
+
+  container.innerHTML = list
+    .map(project => createProjectCard(project))
+    .join('');
+}
+
+renderProjects(projects);
+
+const searchInput = document.querySelector('#search-input');
+
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const value = searchInput.value.trim().toLowerCase();
+
+    const filtered = projects.filter(project =>
+      project.title.toLowerCase().includes(value) ||
+      project.tech.toLowerCase().includes(value)
+    );
+
+    renderProjects(filtered);
   });
 }
 
