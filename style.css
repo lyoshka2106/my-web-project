@@ -1,8 +1,14 @@
 :root {
-  --primary-color: #d97706;
-  --text-color: #e2e8f0;
+  --primary-color: #f59e0b;
+  --text-color: #f1f5f9;
   --bg-color: #0f172a;
   --card-bg: #1e293b;
+  --border-color: #334155;
+  --focus-color: #ffffff;
+}
+
+html {
+  font-size: 16px;
 }
 
 *, *::before, *::after {
@@ -12,7 +18,8 @@
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  font-family: sans-serif;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
   margin: 0;
   line-height: 1.6;
 }
@@ -23,8 +30,14 @@ header, footer {
 }
 
 h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
   color: var(--primary-color);
+  line-height: 1.2;
   margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
 }
 
 nav ul {
@@ -36,14 +49,44 @@ nav ul {
   margin: 0;
 }
 
-nav a {
+nav a,
+button {
   color: var(--text-color);
+}
+
+nav a {
   text-decoration: none;
 }
 
+a:focus,
+button:focus,
+input:focus {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
 main {
-  padding: 0 15px;
+  max-width: 70ch;
+  padding: 0 1rem;
   margin: 24px auto;
+}
+
+label[for="search-input"] {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+#search-input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  border: 2px solid var(--primary-color);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  font-size: 1rem;
 }
 
 .projects-container {
@@ -54,6 +97,7 @@ main {
 
 .project-card {
   background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
   padding: 16px;
   border-radius: 8px;
   transition: transform 0.2s ease;
@@ -63,11 +107,65 @@ main {
   transform: translateY(-4px);
 }
 
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 16px;
+  background-color: var(--card-bg);
+  border-radius: 8px;
+}
+
+.dark-theme {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.dark-theme header,
+.dark-theme footer,
+.dark-theme .project-card,
+.dark-theme .empty,
+.dark-theme #search-input {
+  background-color: #1c1c1c;
+}
+
+.dark-theme a {
+  color: #8ab4f8;
+}
+
+.dark-theme a:focus,
+.dark-theme button:focus,
+.dark-theme input:focus {
+  outline-color: #ffffff;
+}
+
+.modal {
+  display: none;
+}
+
+.modal.is-open {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.modal-content {
+  background: #ffffff;
+  color: #111111;
+  padding: 1.5rem;
+  border-radius: 8px;
+  width: min(90%, 28rem);
+}
+
 @media (min-width: 768px) {
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
   }
 
   nav ul {
