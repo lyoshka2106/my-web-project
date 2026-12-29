@@ -38,22 +38,18 @@ const searchInput = document.querySelector('#search-input');
 if (searchInput) {
   searchInput.addEventListener('input', () => {
     const value = searchInput.value.trim().toLowerCase();
-
     const filtered = projects.filter(project =>
       project.title.toLowerCase().includes(value) ||
       project.tech.toLowerCase().includes(value)
     );
-
     renderProjects(filtered);
   });
 }
 
 const themeBtn = document.querySelector('#theme-toggle');
-const bodyElement = document.body;
-
 if (themeBtn) {
   themeBtn.addEventListener('click', () => {
-    bodyElement.classList.toggle('dark-theme');
+    document.body.classList.toggle('dark-theme');
   });
 }
 
@@ -62,18 +58,10 @@ const closeBtn = document.querySelector('#close-modal');
 const modal = document.querySelector('#modal');
 
 if (openBtn && closeBtn && modal) {
-  openBtn.addEventListener('click', () => {
-    modal.classList.add('is-open');
-  });
-
-  closeBtn.addEventListener('click', () => {
-    modal.classList.remove('is-open');
-  });
-
+  openBtn.addEventListener('click', () => modal.classList.add('is-open'));
+  closeBtn.addEventListener('click', () => modal.classList.remove('is-open'));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      modal.classList.remove('is-open');
-    }
+    if (event.key === 'Escape') modal.classList.remove('is-open');
   });
 }
 
@@ -83,7 +71,6 @@ const nameInput = document.querySelector('#user-name');
 if (form && nameInput) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-
     if (nameInput.value.trim().length < 2) {
       alert("Ім'я має містити щонайменше 2 символи");
     } else {
