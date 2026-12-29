@@ -1,3 +1,89 @@
+:root {
+  --primary-color: #f59e0b;
+  --text-color: #f1f5f9;
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --focus-color: #ffffff;
+}
+
+html {
+  font-size: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+header, footer {
+  background-color: var(--card-bg);
+  padding: 20px;
+}
+
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.2;
+  color: var(--primary-color);
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+a:focus,
+button:focus,
+input:focus {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+main {
+  max-width: 70ch;
+  margin: 24px auto;
+  padding: 0 1rem;
+}
+
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background-color: var(--card-bg);
+  padding: 16px;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Темна тема (ПР5) */
 .dark-theme {
   background-color: #111;
   color: #fff;
@@ -19,6 +105,7 @@
   outline-color: #fff;
 }
 
+/* Модальне вікно (ПР5) */
 .modal {
   display: none;
 }
@@ -27,9 +114,10 @@
   display: flex;
   position: fixed;
   inset: 0;
+  z-index: 1000;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.65);
 }
 
 .modal-content {
@@ -38,4 +126,29 @@
   padding: 1.5rem;
   border-radius: 8px;
   width: min(90%, 28rem);
+}
+
+.modal-content h2 {
+  color: #111;
+}
+
+@media (min-width: 768px) {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  nav ul {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1200px) {
+  main {
+    max-width: 1100px;
+    margin: 24px auto;
+  }
 }
