@@ -19,6 +19,10 @@
         <li><a href="#contacts">Контакти</a></li>
       </ul>
     </nav>
+    <div>
+      <button id="theme-toggle" type="button">Змінити тему</button>
+      <button id="open-modal" type="button">Контакти</button>
+    </div>
   </header>
 
   <main>
@@ -29,6 +33,7 @@
 
     <section id="projects">
       <h2>Напрямки та проєкти</h2>
+      <ul id="projects-list"></ul>
       <div class="projects-container">
         <article class="project-card">
           <h3>Діагностика авто</h3>
@@ -49,5 +54,19 @@
   <footer id="contacts">
     <p>© 2026 Олексій Олефір</p>
   </footer>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <h2 id="modal-title">Зворотний зв'язок</h2>
+      <button id="close-modal" type="button">Закрити</button>
+      <form id="contact-form">
+        <label for="user-name">Ваше ім'я</label>
+        <input type="text" id="user-name" placeholder="Наприклад, Олексій">
+        <button type="submit">Надіслати</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
